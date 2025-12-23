@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIN Check - Vehicle Tracking Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VIN Check</h1>
+            <p class="subtitle">Track and verify vehicle information</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <form id="vinForm">
+                    <div class="input-group">
+                        <label for="vinInput">Enter VIN Number:</label>
+                        <input 
+                            type="text" 
+                            id="vinInput" 
+                            name="vin" 
+                            placeholder="e.g., WBS8M920805K97085"
+                            maxlength="17"
+                            required
+                            autocomplete="off"
+                        >
+                        <button type="submit" id="searchBtn">Search</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Searching vehicle databases...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div id="results" class="results hidden">
+                <div class="results-header">
+                    <h2>Vehicle Information</h2>
+                    <button id="exportBtn" class="export-btn">Export Results</button>
+                </div>
+                
+                <div id="vehicleSpecs" class="specs-section"></div>
+                
+                <div id="historySummary" class="summary-section hidden"></div>
+                
+                <div id="vehicleHistory" class="history-section">
+                    <div class="history-controls">
+                        <h3>Vehicle History Timeline</h3>
+                        <div class="filter-group">
+                            <label for="historyTypeFilter">Filter by Type:</label>
+                            <select id="historyTypeFilter">
+                                <option value="all">All Events</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="service">Service Records</option>
+                                <option value="registration">Registration</option>
+                                <option value="accident">Accident/Damage</option>
+                                <option value="theft">Theft Reports</option>
+                                <option value="ownership">Ownership Transfer</option>
+                                <option value="inspection">Inspection</option>
+                            </select>
+                            <label for="countryFilter">Filter by Country:</label>
+                            <select id="countryFilter">
+                                <option value="">All Countries</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="historyTimeline" class="timeline-container"></div>
+                    <div id="historyListContainer"></div>
+                </div>
+                
+                <div id="additionalInfo" class="info-section"></div>
+            </div>
+
+            <div id="searchHistory" class="history-panel hidden">
+                <h3>Search History</h3>
+                <ul id="historyList"></ul>
+                <button id="clearHistoryBtn" class="clear-btn">Clear History</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Use this tool responsibly. Results are for informational purposes only.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
